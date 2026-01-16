@@ -74,6 +74,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
             print("you got a point")
             point += 1
             scoreLabel.text = "\(point)"
+            print("test")
         }
     }
 }
