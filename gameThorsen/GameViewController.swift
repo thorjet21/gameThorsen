@@ -1,8 +1,8 @@
 //
 //  GameViewController.swift
-//  gameThorsen
+//  GameNotesThorsen
 //
-//  Created by NIKLAS THORSEN on 1/14/26.
+//  Created by NIKLAS THORSEN on 1/7/26.
 //
 
 import UIKit
@@ -11,8 +11,12 @@ import GameplayKit
 
 class GameViewController: UIViewController {
 
+    var scene2 : GameScene?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        let value = UIInterfaceOrientation.portrait.rawValue
+        UIDevice.current.setValue(value, forKey: "orientation")
         
         if let view = self.view as! SKView? {
             // Load the SKScene from 'GameScene.sks'
@@ -20,6 +24,7 @@ class GameViewController: UIViewController {
                 // Set the scale mode to scale to fit the window
                 scene.scaleMode = .aspectFill
                 
+                scene2 = scene as? GameScene
                 // Present the scene
                 view.presentScene(scene)
             }
@@ -31,15 +36,16 @@ class GameViewController: UIViewController {
         }
     }
 
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
-        if UIDevice.current.userInterfaceIdiom == .phone {
-            return .allButUpsideDown
-        } else {
-            return .all
-        }
-    }
 
     override var prefersStatusBarHidden: Bool {
         return true
     }
+    
+    @IBAction func jump(_ sender: UIButton) {
+        print("jump")
+        scene2?.kane.physicsBody?.velocity.dy = 500
+        scene2?.move = true
+    }
+    
+    
 }
